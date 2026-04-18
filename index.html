@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>E-Commerce Dashboard</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #38bdf8;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      width: 300px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .card h2 {
+      color: #22c55e;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #334155;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .title {
+      font-weight: bold;
+      color: #facc15;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>📊 E-Commerce BI Dashboard</h1>
+
+<div class="container">
+
+  <div class="card">
+    <h2>🛍 Products</h2>
+    <ul id="products"></ul>
+  </div>
+
+  <div class="card">
+    <h2>🔥 Top Products</h2>
+    <ul id="top"></ul>
+  </div>
+
+</div>
+
+<script>
+// PRODUCTS
+fetch("http://localhost:5000/products")
+.then(res => res.json())
+.then(data => {
+  const list = document.getElementById("products");
+  data.forEach(p => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="title">${p.name}</span><br>₹${p.price}`;
+    list.appendChild(li);
+  });
+});
+
+// TOP PRODUCTS
+fetch("http://localhost:5000/top-products")
+.then(res => res.json())
+.then(data => {
+  const list = document.getElementById("top");
+  data.forEach(p => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="title">${p.name}</span><br>Sold: ${p.total_sold}`;
+    list.appendChild(li);
+  });
+});
+</script>
+
+</body>
+</html>
